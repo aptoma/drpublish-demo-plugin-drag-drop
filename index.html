@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="cache-control" content="max-age=0" />
+		<meta http-equiv="cache-control" content="no-cache" />
+		<meta http-equiv="expires" content="0" />
+		<meta http-equiv="expires" content="Tue, 01 Jan 1970 1:00:00 GMT" />
+		<meta http-equiv="pragma" content="no-cache" />
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<!--
+			CROSS-ORIGIN SAFE: All external dependencies use public CDNs.
+			This ensures the plugin works whether hosted inside DrPublish
+			or on a separate customer server (different origin).
+
+			If hosting INSIDE DrPublish, you may alternatively use relative paths:
+			  ../../css/shared/bootstrap/5.1.3/bootstrap.min.css
+			  ../../css/shared/bootstrap-icons/1.8.3/bootstrap-icons.css
+			  ../../js/shared/bootstrap/5.1.3/bootstrap.min.js
+		-->
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
+			integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous"/>
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.3/font/bootstrap-icons.css"
+			crossorigin="anonymous">
+		<!--
+			plugins.css provides DrPublish-specific dark theme for plugin iframes.
+			For EXTERNAL plugins: omit this line, or copy the relevant styles into css/main.css.
+			For INTERNAL plugins: use the relative path below.
+		-->
+		<link rel="stylesheet" href="../../css/main/plugins.css">
+		<link rel="stylesheet" href="css/main.css">
+		<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"
+			integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+		<script type="module" src="js/main.js"></script>
+		<title>Demo Drag &amp; Drop Plugin</title>
+	</head>
+	<body>
+
+		<h3><i class="bi bi-arrows-move"></i> Drag &amp; Drop Demo</h3>
+
+		<!-- ============================================================
+		     Tab Navigation
+		     ============================================================ -->
+		<ul class="nav nav-tabs" id="pluginTabs" role="tablist">
+			<li class="nav-item" role="presentation">
+				<button class="nav-link active" id="demo-tab" data-bs-toggle="tab"
+					data-bs-target="#tab-demo" type="button" role="tab">
+					<i class="bi bi-play-circle"></i> Demo
+				</button>
+			</li>
+			<li class="nav-item" role="presentation">
+				<button class="nav-link" id="guide-tab" data-bs-toggle="tab"
+					data-bs-target="#tab-guide" type="button" role="tab">
+					<i class="bi bi-book"></i> Dev Guide
+				</button>
+			</li>
+		</ul>
+
+		<div class="tab-content" id="pluginTabContent">
+
+			<!-- ============================================================
+			     TAB 1: Demo (interactive drag & drop)
+			     ============================================================ -->
+			<div class="tab-pane fade show active" id="tab-demo" role="tabpanel">
+
+				<div id="usage-info" class="info-box">
+					Drag items below into the editor, or select a position and click Insert.
+				</div>
+
+				<!-- Predefined Draggable Items -->
+				<div class="section-header">Predefined Items</div>
+
+				<div id="predefined-items">
+					<div class="drag-item" id="drag-infobox" data-type="infobox">
+						<div class="drag-item-icon"><i class="bi bi-info-circle-fill"></i></div>
+						<div class="drag-item-content">
+							<div class="drag-item-title">Info Box</div>
+							<div class="drag-item-desc">Highlighted information panel</div>
+						</div>
+						<div class="drag-item-handle"><i class="bi bi-grip-vertical"></i></div>
+					</div>
+
+					<div class="drag-item" id="drag-quote" data-type="quote">
+						<div class="drag-item-icon"><i class="bi bi-chat-quote-fill"></i></div>
+						<div class="drag-item-content">
+							<div class="drag-item-title">Quote Block</div>
+							<div class="drag-item-desc">Styled quotation with attribution</div>
+						</div>
+						<div class="drag-item-handle"><i class="bi bi-grip-vertical"></i></div>
+					</div>
+
+					<div class="drag-item" id="drag-cta" data-type="cta">
+						<div class="drag-item-icon"><i class="bi bi-megaphone-fill"></i></div>
+						<div class="drag-item-content">
+							<div class="drag-item-title">Call to Action</div>
+							<div class="drag-item-desc">Attention-grabbing action card</div>
+						</div>
+						<div class="drag-item-handle"><i class="bi bi-grip-vertical"></i></div>
+					</div>
+				</div>
+
+				<!-- Custom Content Builder -->
+				<div class="section-header">Custom Content</div>
+
+				<form id="custom-form" class="needs-validation" novalidate>
+					<div class="mb-2">
+						<label for="custom-title">Title:</label>
+						<input type="text" class="form-control form-control-sm" id="custom-title"
+							placeholder="Enter a title" maxlength="256" required />
+					</div>
+					<div class="mb-2">
+						<label for="custom-content">Content:</label>
+						<textarea class="form-control form-control-sm" id="custom-content"
+							placeholder="Enter content text" rows="2" required></textarea>
+					</div>
+					<div class="mb-2">
+						<label for="custom-color">Accent Color:</label>
+						<select class="form-control form-control-sm" id="custom-color">
+							<option value="#007ACC">Blue</option>
+							<option value="#28a745">Green</option>
+							<option value="#dc3545">Red</option>
+							<option value="#fd7e14">Orange</option>
+							<option value="#6f42c1">Purple</option>
+						</select>
+					</div>
+
+					<!-- Live draggable preview -->
+					<div id="custom-preview-container">
+						<label>Drag this preview into the editor:</label>
+						<div id="custom-preview" class="custom-preview disabled" draggable="false">
+							<div class="custom-preview-icon"><i class="bi bi-box-seam"></i></div>
+							<div class="custom-preview-text">
+								<strong id="preview-title-text">Fill in the form above</strong>
+								<span id="preview-content-text"></span>
+							</div>
+						</div>
+					</div>
+
+					<div class="button-row">
+						<button id="insertButton" type="submit" class="btn btn-primary btn-sm">
+							<i class="bi bi-box-arrow-in-down"></i> Insert at Cursor
+						</button>
+						<button id="clearButton" type="button" class="btn btn-outline-secondary btn-sm">
+							<i class="bi bi-x-lg"></i> Clear
+						</button>
+					</div>
+				</form>
+
+				<!-- Edit Panel (visible when asset is focused) -->
+				<div class="edit-panel" id="edit-panel">
+					<div class="section-header"><i class="bi bi-pencil-square"></i> Edit Embedded Asset</div>
+					<div class="mb-2">
+						<label for="edit-title">Title:</label>
+						<input type="text" class="form-control form-control-sm" id="edit-title" />
+					</div>
+					<div class="mb-2">
+						<label for="edit-content">Content:</label>
+						<textarea class="form-control form-control-sm" id="edit-content" rows="2"></textarea>
+					</div>
+					<div class="mb-2">
+						<label for="edit-color">Accent Color:</label>
+						<select class="form-control form-control-sm" id="edit-color">
+							<option value="#007ACC">Blue</option>
+							<option value="#28a745">Green</option>
+							<option value="#dc3545">Red</option>
+							<option value="#fd7e14">Orange</option>
+							<option value="#6f42c1">Purple</option>
+						</select>
+					</div>
+					<div class="button-row">
+						<button id="updateButton" type="button" class="btn btn-primary btn-sm">
+							<i class="bi bi-arrow-repeat"></i> Update
+						</button>
+						<button id="deleteButton" type="button" class="btn btn-danger btn-sm">
+							<i class="bi bi-trash3"></i> Delete
+						</button>
+					</div>
+				</div>
+
+				<!-- Event Log -->
+				<div class="section-header"><i class="bi bi-terminal"></i> Event Log</div>
+				<div id="status-log"></div>
+
+			</div>
+
+			<!-- ============================================================
+			     TAB 2: Dev Guide (implementation reference)
+			     ============================================================ -->
+			<div class="tab-pane fade" id="tab-guide" role="tabpanel">
+
+				<div class="guide">
+
+					<div class="guide-intro">
+						Step-by-step guide to implementing drag &amp; drop
+						in a DrPublish plugin using <strong>PluginAPI.DropSupport</strong>.
+						See <code>js/main.js</code> for the full annotated source.
+					</div>
+
+					<!-- Architecture -->
+					<div class="guide-section">
+						<div class="guide-section-title">
+							<i class="bi bi-diagram-3"></i> Architecture
+						</div>
+						<div class="guide-flow">
+							<div class="guide-flow-step">
+								<div class="guide-flow-num">1</div>
+								<div class="guide-flow-text">
+									<strong>Plugin iframe</strong><br>
+									User drags element &rarr; <code>dragstart</code> sets MIME data
+								</div>
+							</div>
+							<div class="guide-flow-arrow"><i class="bi bi-arrow-down"></i></div>
+							<div class="guide-flow-step">
+								<div class="guide-flow-num">2</div>
+								<div class="guide-flow-text">
+									<strong>DrPublish Core</strong><br>
+									Editor detects drop &rarr; <code>PluginAPIDropHandler</code> creates
+									placeholder &rarr; sends <code>handle-drop</code> to plugin
+								</div>
+							</div>
+							<div class="guide-flow-arrow"><i class="bi bi-arrow-down"></i></div>
+							<div class="guide-flow-step">
+								<div class="guide-flow-num">3</div>
+								<div class="guide-flow-text">
+									<strong>Plugin iframe</strong><br>
+									<code>onDrop</code> handler runs &rarr; creates embedded object
+									&rarr; returns HTML string
+								</div>
+							</div>
+							<div class="guide-flow-arrow"><i class="bi bi-arrow-down"></i></div>
+							<div class="guide-flow-step">
+								<div class="guide-flow-num">4</div>
+								<div class="guide-flow-text">
+									<strong>AH5 Editor</strong><br>
+									Placeholder replaced with HTML &rarr; element visible and interactive
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<!-- Step 1: Setup -->
+					<div class="guide-section">
+						<div class="guide-section-title">
+							<span class="guide-step-badge">1</span> Setup &amp; Import
+						</div>
+						<pre class="guide-code">// Internal plugin (same origin):
+import {PluginAPI} from
+  '../../../js/shared/PluginAPI/PluginAPI-5.0.js';
+
+// External plugin (cross-origin):
+import {PluginAPI} from
+  'https://&lt;your-drpublish-url&gt;/js/shared/PluginAPI/PluginAPI-5.0.js';
+
+PluginAPI.setPluginName('your-plugin-id');
+PluginAPI.Editor.initMenu(['deleteButton']);</pre>
+						<div class="guide-note">
+							<i class="bi bi-info-circle"></i>
+							<code>setPluginName()</code> must match the plugin ID in DrPublish config.
+							For external plugins, use your DrPublish instance URL.
+						</div>
+					</div>
+
+					<!-- Step 2: Init DropSupport -->
+					<div class="guide-section">
+						<div class="guide-section-title">
+							<span class="guide-step-badge">2</span> Initialize DropSupport
+						</div>
+						<pre class="guide-code">await PluginAPI.DropSupport.init({
+  pluginId: 'your-plugin-id'
+});</pre>
+						<div class="guide-note">
+							<i class="bi bi-info-circle"></i>
+							Registers the plugin with the core <code>PluginAPIDropHandler</code>
+							via <code>postMessage</code>. The pluginId must match <code>setPluginName()</code>.
+						</div>
+					</div>
+
+					<!-- Step 3: Make items draggable -->
+					<div class="guide-section">
+						<div class="guide-section-title">
+							<span class="guide-step-badge">3</span> Make Elements Draggable
+						</div>
+						<pre class="guide-code">// Static data (same every drag):
+PluginAPI.DropSupport.makeDroppable(
+  element,
+  {title: 'Hello', type: 'infobox'},
+  {dragClass: 'dragging', dragImage: 'Info Box'}
+);
+
+// Dynamic data (read at drag-start):
+PluginAPI.DropSupport.makeDroppable(
+  element,
+  () => ({title: input.value}),
+  {dragClass: 'dragging'}
+);</pre>
+						<div class="guide-note">
+							<i class="bi bi-lightbulb"></i>
+							Use a <strong>function</strong> as dataProvider when data comes from form inputs.
+							Use a <strong>static object</strong> for predefined items.
+						</div>
+					</div>
+
+					<!-- Step 4: Handle the drop -->
+					<div class="guide-section">
+						<div class="guide-section-title">
+							<span class="guide-step-badge">4</span> Handle the Drop
+						</div>
+						<pre class="guide-code">PluginAPI.DropSupport.onDrop(async (dropData) => {
+  const data = dropData.data || dropData;
+
+  // Create embedded object + store data
+  const id = await PluginAPI.createEmbeddedObject();
+  await PluginAPI.addEmbeddedAsset(id, {
+    title: data.title,
+    content: data.content
+  });
+
+  // Return HTML for the editor
+  return '&lt;div id="asset-' + id + '"'
+    + ' data-internal-id="' + id + '"'
+    + ' class="dp-plugin-element dp-embedded-asset"'
+    + ' contenteditable="false"'
+    + ' draggable="true"'
+    + ' data-ah5-type="your-plugin-id"&gt;'
+    + '...'
+    + '&lt;/div&gt;';
+});</pre>
+						<div class="guide-note">
+							<i class="bi bi-exclamation-triangle"></i>
+							The returned HTML <strong>must</strong> include all 6 required attributes.
+							Missing any will break editor integration.
+						</div>
+					</div>
+
+					<!-- Step 5: Required HTML attributes -->
+					<div class="guide-section">
+						<div class="guide-section-title">
+							<span class="guide-step-badge">5</span> Required HTML Attributes
+						</div>
+						<table class="guide-table">
+							<tr>
+								<td><code>id="asset-{id}"</code></td>
+								<td>Links DOM element to embedded object</td>
+							</tr>
+							<tr>
+								<td><code>data-internal-id="{id}"</code></td>
+								<td>Internal reference for PluginAPI</td>
+							</tr>
+							<tr>
+								<td><code>class="dp-plugin-element dp-embedded-asset"</code></td>
+								<td>Required for DrPublish recognition</td>
+							</tr>
+							<tr>
+								<td><code>contenteditable="false"</code></td>
+								<td>Prevents text editing inside element</td>
+							</tr>
+							<tr>
+								<td><code>draggable="true"</code></td>
+								<td>Allows repositioning within editor</td>
+							</tr>
+							<tr>
+								<td><code>data-ah5-type="{pluginName}"</code></td>
+								<td>Must match <code>setPluginName()</code></td>
+							</tr>
+						</table>
+					</div>
+
+					<!-- Step 6: Asset lifecycle -->
+					<div class="guide-section">
+						<div class="guide-section-title">
+							<span class="guide-step-badge">6</span> Asset Lifecycle
+						</div>
+						<pre class="guide-code">// User clicks asset in editor:
+PluginAPI.on('embeddedAssetFocus', async (event) => {
+  const id = event.id.replace('asset-', '');
+  const data = event.data?.options || event.options;
+  // Show edit UI, populate form fields
+});
+
+// User clicks away:
+PluginAPI.on('embeddedAssetBlur', () => {
+  // Hide edit UI, clear form
+});
+
+// Update asset:
+await PluginAPI.updateEmbeddedAsset(id, newData);
+await PluginAPI.editorElementSetByid(
+  'asset-' + id, newInnerHtml
+);
+
+// Delete asset:
+PluginAPI.Editor.deleteElementById('asset-' + id);</pre>
+					</div>
+
+					<!-- Step 7: Click-based fallback -->
+					<div class="guide-section">
+						<div class="guide-section-title">
+							<span class="guide-step-badge">7</span> Click Insert (Fallback)
+						</div>
+						<pre class="guide-code">// For users who prefer clicking over dragging:
+const id = await PluginAPI.createEmbeddedObject();
+await PluginAPI.addEmbeddedAsset(id, data);
+await PluginAPI.editorInsertElement(id, markup);</pre>
+						<div class="guide-note">
+							<i class="bi bi-info-circle"></i>
+							Same asset creation flow, but you call
+							<code>editorInsertElement()</code> yourself instead of
+							returning HTML to PluginAPIDropHandler.
+						</div>
+					</div>
+
+					<!-- Checklist -->
+					<div class="guide-section">
+						<div class="guide-section-title">
+							<i class="bi bi-check2-square"></i> Implementation Checklist
+						</div>
+						<div class="guide-checklist">
+							<div><i class="bi bi-square"></i> Import PluginAPI (relative path or DrPublish host URL)</div>
+							<div><i class="bi bi-square"></i> <code>setPluginName()</code> matching plugin config</div>
+							<div><i class="bi bi-square"></i> <code>DropSupport.init()</code> with same pluginId</div>
+							<div><i class="bi bi-square"></i> <code>onDrop()</code> returning valid HTML with all 6 attributes</div>
+							<div><i class="bi bi-square"></i> <code>makeDroppable()</code> on draggable elements</div>
+							<div><i class="bi bi-square"></i> <code>embeddedAssetFocus/Blur</code> handlers</div>
+							<div><i class="bi bi-square"></i> Update + Delete functionality</div>
+							<div><i class="bi bi-square"></i> Click-based insert fallback</div>
+							<div><i class="bi bi-square"></i> Escape all user data in HTML markup (XSS)</div>
+							<div><i class="bi bi-square"></i> Use <code>textContent</code> over <code>innerHTML</code> for untrusted data</div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+
+		</div>
+
+	</body>
+</html>
